@@ -83,15 +83,20 @@ public class Cliente extends JFrame {
         nomeUsuario = nomeField.getText().trim();
         if(nomeUsuario.isEmpty()) nomeUsuario = "Cliente";
 
-        socket = new Socket(ipField.getText(), Integer.parseInt(portaField.getText()));
+        try{
+            socket = new Socket(ipField.getText(), Integer.parseInt(portaField.getText()));
 
-        writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
 
-        writer.write(nomeUsuario);
-        writer.newLine();
-        writer.flush();
+            writer.write(nomeUsuario);
+            writer.newLine();
+            writer.flush();
 
-        setTitle("Chat - " + nomeUsuario);
+            setTitle("Chat - " + nomeUsuario);
+        } catch (NumberFormatException e ) {
+            throw new IOException("Porta inválida, utilize apenas números.");
+        }
+
     }
 
     private void enviarMensagem() {
@@ -120,7 +125,7 @@ public class Cliente extends JFrame {
                 }
             } catch (IOException e) {
                 if (socket != null && socket.isClosed()) {
-                    appendMensagem("Conexão mensagem com o servidor.");
+                    appendMensagem("Conexão perdida com o servidor.");
                 }
             }
         }).start();

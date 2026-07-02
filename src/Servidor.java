@@ -36,7 +36,7 @@ public class Servidor {
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,
-                    "Erro ao inciar servidor: " + e.getMessage(),
+                    "Erro ao iniciar servidor: " + e.getMessage(),
                     "Erro", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
@@ -64,7 +64,7 @@ class ClienteHandler implements Runnable {
     private final Socket socket;
     private BufferedReader reader;
     private BufferedWriter writer;
-    private String nomeUsuario = "Desonhecido";
+    private String nomeUsuario = "Desconhecido";
 
     public ClienteHandler(Socket socket) {
         this.socket = socket;
